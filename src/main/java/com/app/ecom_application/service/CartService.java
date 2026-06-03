@@ -96,6 +96,13 @@ public class CartService {
 
 	    return cartItemRepository.findByUser(userOpt.get());
 	}
+
+	public void clearCart(String userId) {
+		// TODO Auto-generated method stub
+		userRepository.findById(Long.valueOf(userId)).ifPresent(
+				cartItemRepository::deleteByUser);
+		
+	}
 }
 
 
